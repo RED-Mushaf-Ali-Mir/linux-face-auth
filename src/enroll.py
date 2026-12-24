@@ -4,7 +4,8 @@ import os
 import cv2
 import numpy as np
 
-BASE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent if HERE.name == "src" else HERE   # project root, or the install folder
 OUTPUT = BASE / "data" / "face_embeddings.npy"
 TARGET = 5
 

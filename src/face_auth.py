@@ -12,7 +12,8 @@ from typing import Optional
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if HERE.name == "src" else HERE   # project root, or the install folder
 DET_MODEL = ROOT / "models" / "yunet.onnx"
 REC_MODEL = ROOT / "models" / "sface.onnx"
 EMB_FILE = ROOT / "data" / "face_embeddings.npy"

@@ -1,8 +1,10 @@
 from pathlib import Path
 import cv2
 
-# Find the model relative to this script.
-model_path = Path(__file__).resolve().parent / "models" / "yunet.onnx"
+# Find the model in the project root (or next to this script).
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if HERE.name == "src" else HERE   # project root, or the install folder
+model_path = ROOT / "models" / "yunet.onnx"
 
 # Load the pretrained face detector once.
 detector = cv2.FaceDetectorYN.create(
